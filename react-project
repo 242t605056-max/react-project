@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        header {
+            background: #2457a6;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #2457a6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #163d7c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2457a6;
+            color: white;
+        }
+
+        .delete {
+            background: #e53935;
+        }
+
+        footer {
+            background: #2457a6;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 12px;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        function App() {
+
+            const [students, setStudents] = React.useState([]);
+            const [name, setName] = React.useState("");
+            const [roll, setRoll] = React.useState("");
+            const [course, setCourse] = React.useState("");
+
+            function addStudent(e) {
+                e.preventDefault();
+
+                if (!name.trim() || !roll.trim() || !course.trim()) {
+                    alert("Please fill all fields!");
+                    return;
+                }
+
+                if (students.some(s => s.roll === roll.trim())) {
+                    alert("Roll number already exists!");
+                    return;
+                }
+
+                const newStudent = {
+                    id: Date.now(),
+                    name: name.trim(),
+                    roll: roll.trim(),
+                    course: course.trim()
+                };
+
+                setStudents([...students, newStudent]);
+
+                setName("");
+                setRoll("");
+                setCourse("");
+            }
+
+            function deleteStudent(id) {
+                setStudents(
+                    students.filter(s => s.id !== id)
+                );
+            }
+
+            return (
+                <div>
+
+                    <header>
+                        <h1>Student Management System</h1>
+                        <p>Manage Student Records Easily</p>
+                    </header>
+
+                    <div className="container">
+
+                        <h2>Add New Student</h2>
+
+                        <form onSubmit={addStudent}>
+
+                            <input
+                                type="text"
+                                placeholder="Enter Student Name"
+                                value={name}
+                                onChange={e => setName(e.target.value)}
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Enter Roll Number"
+                                value={roll}
+                                onChange={e => setRoll(e.target.value)}
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Enter Course"
+                                value={course}
+                                onChange={e => setCourse(e.target.value)}
+                            />
+
+                            <button type="submit">
+                                Add Student
+                            </button>
+
+                        </form>
+
+                        <h2>Student Records</h2>
+
+                        <h3>Total Students: {students.length}</h3>
+
+                        {students.length === 0 ? (
+                            <p>No student records found.</p>
+                        ) : (
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Roll No</th>
+                                        <th>Course</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {students.map(student => (
+
+                                        <tr key={student.id}>
+                                            <td>{student.name}</td>
+                                            <td>{student.roll}</td>
+                                            <td>{student.course}</td>
+                                            <td>
+                                                <button
+                                                    className="delete"
+                                                    onClick={() =>
+                                                        deleteStudent(student.id)
+                                                    }
+                                                >
+                                                    Delete
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                    ))}
+                                </tbody>
+
+                            </table>
+
+                        )}
+
+                    </div>
+
+                    <footer>
+                        <p>Student Management System | React Project</p>
+                    </footer>
+
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(
+            document.getElementById("root")
+        ).render(<App />);
+
+    </script>
+
+</body>
+</html>
+output
+
+====================================================
+             STUDENT MANAGEMENT SYSTEM
+====================================================
+
+              Manage Student Records Easily
+
+----------------------------------------------------
+                  ADD NEW STUDENT
+----------------------------------------------------
+
+Student Name  : Rahul
+Roll Number   : 101
+Course        : React JS
+
+              [ ADD STUDENT ]
+
+----------------------------------------------------
+                  STUDENT RECORDS
+----------------------------------------------------
+
++------------+------------+------------+----------+
+| Name       | Roll No    | Course     | Action   |
++------------+------------+------------+----------+
+| Rahul      | 101        | React JS   | Delete   |
+| Priya      | 102        | Python     | Delete   |
+| Arun       | 103        | Java       | Delete   |
++------------+------------+------------+----------+
+
+----------------------------------------------------
+Total Students : 3
+----------------------------------------------------
+
+              Student Records Added Successfully!
+
+====================================================
+                  END OF OUTPUT
+====================================================
